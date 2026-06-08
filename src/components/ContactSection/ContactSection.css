@@ -1,0 +1,565 @@
+/* ==========================================================================
+   Aether Chrono — Contact Section Styles  (Phase 5A Enhanced)
+   ========================================================================== */
+
+.contact-section {
+  position: relative;
+  background: #000000;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--space-xxl) var(--space-lg);
+  /* Luxury dark gradient radial backing */
+  background-image: radial-gradient(
+    ellipse 60% 50% at 50% 50%,
+    rgba(201, 168, 124, 0.045) 0%,
+    transparent 80%
+  );
+}
+
+/* Hairline gold divider at the top */
+.contact-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 80%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(201, 168, 124, 0.25),
+    transparent
+  );
+  z-index: 2;
+}
+
+/* ── Background Rotating Balance Wheel Gear ────────────────────────────── */
+.contact-bg-gear {
+  position: absolute;
+  left: -150px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 550px;
+  height: 550px;
+  pointer-events: none;
+  opacity: 0.8;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: blur(0.5px);
+}
+
+.balance-wheel-svg {
+  width: 100%;
+  height: 100%;
+  animation: rotateGear 60s linear infinite;
+}
+
+@keyframes rotateGear {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Content wrapper ────────────────────────────────────────────────────── */
+.contact-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  /* Entrance animation state */
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1.2s var(--ease-luxury), transform 1.2s var(--ease-luxury);
+}
+
+.contact-content.contact-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Split Grid Layout ─────────────────────────────────────────────────── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+/* ── Left Column: Editorial & Info ─────────────────────────────────────── */
+.contact-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* Atelier Coordinates Badge */
+.atelier-coordinates {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(201, 168, 124, 0.05);
+  border: 1px solid rgba(201, 168, 124, 0.15);
+  border-radius: 20px;
+  margin-bottom: var(--space-md);
+}
+
+.coord-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-gold);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--color-gold);
+}
+
+.coord-text {
+  font-family: var(--font-heading);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--color-gold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Eyebrow Label */
+.contact-eyebrow {
+  font-family: var(--font-heading);
+  font-size: var(--fs-caption);
+  color: var(--color-gold);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-xs);
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+/* Headline */
+.contact-headline {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5.5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  background: linear-gradient(135deg, #ffffff 30%, var(--color-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--space-md);
+}
+
+/* Brand Statement block */
+.contact-brand-statement {
+  margin-top: var(--space-md);
+  border-left: 1px solid rgba(201, 168, 124, 0.2);
+  padding-left: var(--space-md);
+  max-width: 480px;
+}
+
+.statement-large {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-white-95);
+  letter-spacing: 0.18em;
+  margin-bottom: 8px;
+}
+
+.statement-sub {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-white-60);
+  line-height: 1.6;
+}
+
+/* ── Right Column: Portals ─────────────────────────────────────────────── */
+.contact-right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
+}
+
+.contact-subtext {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  color: var(--color-white-70);
+  line-height: 1.65;
+  margin-bottom: var(--space-sm);
+  max-width: 460px;
+}
+
+/* Portals Container */
+.contact-portals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
+}
+
+/* High-fidelity Glassmorphism Card Portal */
+.contact-portal-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-md) var(--space-lg);
+  border: 1px solid rgba(201, 168, 124, 0.12);
+  border-radius: 8px;
+  background: rgba(26, 29, 32, 0.35);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.4s var(--ease-luxury),
+              background 0.4s var(--ease-luxury),
+              transform 0.4s var(--ease-luxury),
+              box-shadow 0.4s var(--ease-luxury);
+}
+
+.contact-portal-card:hover {
+  border-color: rgba(201, 168, 124, 0.45);
+  background: rgba(201, 168, 124, 0.05);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(201, 168, 124, 0.08);
+}
+
+/* Subtle accent glow backplate for card hover */
+.contact-portal-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 100% 0%, rgba(201,168,124,0.06) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-luxury);
+  pointer-events: none;
+}
+
+.contact-portal-card:hover::after {
+  opacity: 1;
+}
+
+/* Card Header */
+.portal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  padding-bottom: var(--space-xs);
+  margin-bottom: var(--space-xs);
+  z-index: 1;
+}
+
+.portal-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.pulse-dot.green {
+  background-color: #4ade80;
+  box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+  animation: pulseGreen 2.2s infinite;
+}
+
+.pulse-dot.amber {
+  background-color: #f59e0b;
+  box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+  animation: pulseAmber 2.2s infinite;
+}
+
+@keyframes pulseGreen {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(74, 222, 128, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+  }
+}
+
+@keyframes pulseAmber {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(245, 158, 11, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+}
+
+.status-text {
+  font-family: var(--font-heading);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-white-60);
+  letter-spacing: 0.08em;
+}
+
+.portal-action-icon {
+  color: var(--color-gold);
+  display: flex;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+.portal-action-icon.copy-text {
+  font-family: var(--font-heading);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgba(201, 168, 124, 0.1);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.contact-portal-card:hover .portal-action-icon {
+  transform: scale(1.15);
+}
+
+/* Card Body */
+.portal-body {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin: var(--space-xs) 0;
+  z-index: 1;
+}
+
+.portal-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 168, 124, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gold);
+  background: rgba(201, 168, 124, 0.04);
+  transition: background 0.4s var(--ease-luxury), border-color 0.4s var(--ease-luxury), transform 0.4s var(--ease-luxury);
+}
+
+.contact-portal-card:hover .portal-icon-wrap {
+  background: rgba(201, 168, 124, 0.12);
+  border-color: rgba(201, 168, 124, 0.5);
+  transform: rotate(10deg);
+}
+
+.portal-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.portal-label {
+  font-family: var(--font-heading);
+  font-size: var(--fs-caption);
+  color: var(--color-gold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.portal-value {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.01em;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.contact-portal-card:hover .portal-value {
+  color: #ffffff;
+}
+
+/* Card Footer */
+.portal-footer {
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: var(--color-white-30);
+  letter-spacing: 0.02em;
+  text-align: right;
+  z-index: 1;
+}
+
+/* ── Floating Toast Notification ────────────────────────────────────────── */
+.contact-toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 1005;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--color-gold-50);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), var(--shadow-gold-glow);
+  
+  /* Animation states */
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease-luxury), transform 0.4s var(--ease-luxury);
+}
+
+.contact-toast.toast-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.toast-icon {
+  color: #4ade80;
+  flex-shrink: 0;
+}
+
+.toast-message {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+}
+
+/* ── Media Queries ──────────────────────────────────────────────────────── */
+
+/* Desktop & Large Tablet */
+@media (max-width: 1024px) {
+  .contact-section {
+    padding: var(--space-xl) var(--space-lg);
+  }
+  .contact-grid {
+    gap: var(--space-lg);
+  }
+}
+
+/* Tablet / Stack Layout */
+@media (max-width: 768px) {
+  .contact-section {
+    min-height: auto;
+  }
+  
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .contact-left {
+    align-items: center;
+    text-align: center;
+  }
+  
+  .contact-brand-statement {
+    border-left: none;
+    border-top: 1px solid rgba(201, 168, 124, 0.2);
+    padding-left: 0;
+    padding-top: var(--space-md);
+    margin-top: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contact-right {
+    align-items: center;
+    text-align: center;
+  }
+
+  .contact-portal-card {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .contact-bg-gear {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: 400px;
+    opacity: 0.05;
+  }
+}
+
+/* Mobile Screens */
+@media (max-width: 480px) {
+  .contact-section {
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .contact-portal-card {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .portal-body {
+    gap: var(--space-sm);
+  }
+  
+  .portal-icon-wrap {
+    width: 40px;
+    height: 40px;
+  }
+
+  .portal-value {
+    font-size: 15px;
+  }
+
+  .contact-toast {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    justify-content: center;
+  }
+}
+
+/* ── Accessibility: Reduced Motion ──────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .contact-content {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .balance-wheel-svg {
+    animation: none;
+  }
+  .pulse-dot.green, .pulse-dot.amber {
+    animation: none;
+  }
+}

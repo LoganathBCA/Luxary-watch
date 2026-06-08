@@ -1,0 +1,293 @@
+/* ==========================================================================
+   Aether Chrono — Footer Styles  (Phase 6A Enhanced)
+   ========================================================================== */
+
+.footer {
+  background: #000000;
+  border-top: 1px solid rgba(201, 168, 124, 0.12);
+  padding: var(--space-xl) var(--space-lg) var(--space-md) var(--space-lg);
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.footer-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Footer Top Grid ────────────────────────────────────────────────────── */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 1fr;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-col-title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-caption);
+  color: var(--color-gold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: var(--space-sm);
+  position: relative;
+  display: inline-block;
+}
+
+.footer-col-title::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 20px;
+  height: 1px;
+  background-color: rgba(201, 168, 124, 0.4);
+}
+
+/* Column 1: Brand */
+.footer-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: var(--space-xs);
+}
+
+.footer-monogram {
+  flex-shrink: 0;
+  animation: rotateMonogram 40s linear infinite;
+}
+
+@keyframes rotateMonogram {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.footer-brand-name {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h3);
+  color: #ffffff;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.footer-brand-tagline {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-white-60);
+  line-height: 1.6;
+  max-width: 320px;
+}
+
+/* Column 2: Navigation Links */
+.footer-nav {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-nav-link {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-white-70);
+  transition: color 0.3s var(--ease-luxury), padding-left 0.3s var(--ease-luxury);
+  display: inline-flex;
+  align-items: center;
+}
+
+.footer-nav-link:hover {
+  color: var(--color-gold);
+  padding-left: 4px;
+}
+
+/* Column 3: Precision Clock & Status */
+.status-indicator-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--space-sm);
+}
+
+.status-pulse-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #4ade80;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.8);
+  animation: pulseGreenMinimal 2s infinite;
+}
+
+@keyframes pulseGreenMinimal {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.9);
+    opacity: 0.6;
+  }
+}
+
+.status-label {
+  font-family: var(--font-heading);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--color-white-60);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.precision-clock-wrap {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 14px;
+  background: rgba(26, 29, 32, 0.3);
+  border: 1px solid rgba(201, 168, 124, 0.1);
+  border-radius: 6px;
+  max-width: 220px;
+}
+
+.clock-label {
+  font-family: var(--font-heading);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--color-gold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.clock-value {
+  font-family: 'SF Mono', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+  font-size: var(--fs-h3);
+  color: #ffffff;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums; /* Prevents text jitter during ticks */
+}
+
+/* ── Footer Bottom Row ──────────────────────────────────────────────────── */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: var(--space-md);
+  margin-top: var(--space-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.footer-copy {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-white-30);
+  letter-spacing: 0.02em;
+}
+
+.footer-legal-links {
+  display: flex;
+  gap: 20px;
+}
+
+.legal-link {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-white-30);
+  transition: color 0.3s ease;
+}
+
+.legal-link:hover {
+  color: var(--color-white-70);
+}
+
+/* ── Media Queries ──────────────────────────────────────────────────────── */
+
+/* Tablet (Grid -> Stack) */
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+  }
+
+  .footer-col {
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-col-title::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .footer-brand-tagline {
+    max-width: 440px;
+  }
+
+  .precision-clock-wrap {
+    width: 100%;
+    max-width: 260px;
+    align-items: center;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-xs);
+  }
+
+  .footer-legal-links {
+    justify-content: center;
+    gap: 15px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .footer {
+    padding: var(--space-lg) var(--space-md) var(--space-md) var(--space-md);
+  }
+
+  .footer-brand-name {
+    font-size: 16px;
+  }
+  
+  .footer-legal-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+}
+
+/* ── Accessibility: Reduced Motion ──────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .footer-monogram {
+    animation: none;
+  }
+  .status-pulse-dot {
+    animation: none;
+  }
+}

@@ -1,0 +1,180 @@
+/* ==========================================================================
+   Aether Chrono — Navbar Styles
+   ========================================================================== */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: background-color var(--transition-medium), border-color var(--transition-medium), padding var(--transition-medium);
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid rgba(201, 168, 124, 0.08);
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  will-change: background-color, padding;
+}
+
+/* Scrolled state: deeper background, thinner padding, slightly stronger border */
+.navbar.scrolled {
+  padding: var(--space-sm) var(--space-lg);
+  background: rgba(0, 0, 0, 0.75);
+  border-bottom: 1px solid rgba(201, 168, 124, 0.18);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.navbar-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+/* Logo Design: Gold Gradient & Outfit font */
+.navbar-logo {
+  font-family: var(--font-heading);
+  font-size: var(--fs-logo);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  background: linear-gradient(135deg, #ffffff 30%, var(--color-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: transform var(--transition-medium);
+  display: flex;
+  align-items: center;
+}
+
+.navbar-logo:hover {
+  transform: scale(1.02);
+}
+
+/* Nav links list */
+.navbar-links {
+  display: flex;
+  gap: var(--space-xl);
+  list-style: none;
+  align-items: center;
+  transition: transform var(--transition-medium);
+}
+
+.navbar-link {
+  font-family: var(--font-body);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-white-70);
+  transition: color var(--transition-fast), text-shadow var(--transition-fast);
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+/* Custom animated underline indicator */
+.navbar-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transition-medium);
+}
+
+.navbar-link:hover {
+  color: var(--color-gold);
+  text-shadow: var(--shadow-gold-glow);
+}
+
+.navbar-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Mobile Toggle Hamburger Icon */
+.navbar-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 16px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  z-index: 1010;
+}
+
+.navbar-toggle span {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--color-white-95);
+  transition: transform var(--transition-medium), opacity var(--transition-medium), background-color var(--transition-medium);
+}
+
+.navbar-toggle:hover span {
+  background-color: var(--color-gold);
+}
+
+/* Mobile Menu Active States for Hamburger */
+.navbar-toggle.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.navbar-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar-toggle.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .navbar {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .navbar.scrolled {
+    padding: var(--space-xs) var(--space-md);
+  }
+
+  .navbar-toggle {
+    display: flex;
+  }
+
+  /* Nav Links Drawer on Mobile */
+  .navbar-links {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 280px;
+    height: 100vh;
+    background: rgba(10, 10, 10, 0.98);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border-left: 1px solid rgba(201, 168, 124, 0.15);
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-lg);
+    padding: var(--space-xxl) var(--space-md);
+    transform: translateX(100%);
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.9);
+  }
+
+  .navbar-links.active {
+    transform: translateX(0);
+  }
+
+  .navbar-link {
+    font-size: 0.9rem;
+  }
+}

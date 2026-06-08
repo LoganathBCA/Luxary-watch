@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Loading Screen Styling
+   ========================================================================== */
+
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background-color: var(--color-black);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-lg);
+  transition: opacity 1s var(--ease-luxury), visibility 1s var(--ease-luxury);
+  opacity: 1;
+  visibility: visible;
+}
+
+/* State when preloading is completed */
+.loading-screen.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Brand display in preloader */
+.loading-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  text-align: center;
+}
+
+.loading-logo {
+  font-family: var(--font-logo);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #ffffff 0%, var(--color-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.loading-tagline {
+  font-family: var(--font-body);
+  font-size: var(--fs-caption);
+  color: var(--color-white-30);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Progress indicator elements */
+.loading-progress-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 280px;
+}
+
+.progress-bar-wrapper {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--color-gold);
+  box-shadow: 0 0 12px var(--color-gold);
+  width: 0%;
+  transition: width 0.4s var(--ease-luxury);
+}
+
+.loading-status-group {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: var(--fs-caption);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.loading-status-text {
+  color: var(--color-white-30);
+  animation: pulse-status 2s infinite ease-in-out;
+}
+
+.loading-percentage {
+  color: var(--color-gold);
+  font-weight: 600;
+}
+
+/* Subtle micro-glow pulsing in background */
+.loading-screen::after {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(201, 168, 124, 0.03) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+  animation: pulse-glow 4s infinite ease-in-out;
+}
+
+/* Animations */
+@keyframes pulse-status {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.2); opacity: 1; }
+}

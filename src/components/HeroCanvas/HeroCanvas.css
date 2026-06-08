@@ -1,0 +1,319 @@
+/* ==========================================================================
+   Hero Canvas Styling
+   ========================================================================== */
+
+.hero-canvas-wrapper {
+  position: relative;
+  height: 650vh; /* Increased from 400vh — each beat now has ~130vh of scroll breathing room */
+  background-color: var(--color-black);
+  contain: layout style paint;
+}
+
+.hero-canvas-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+/* Canvas styling — fills the sticky viewport, GPU-composited */
+.hero-canvas-el {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transform: translateZ(0);  /* force own compositor layer */
+}
+
+/* Overlay dark vignette to guarantee text legibility */
+.hero-canvas-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.8) 85%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Storytelling beats styling */
+.hero-beat {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 8%;
+  box-sizing: border-box;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Alignments */
+.hero-beat.align-center {
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-beat.align-left {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.hero-beat.align-right {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+/* Content wrapper */
+.beat-content {
+  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  pointer-events: auto;
+  user-select: none;
+}
+
+/* Individual elements — start hidden+offset, animate in when beat is active */
+.beat-content h1,
+.beat-content h2,
+.beat-content .beat-subtitle,
+.beat-content p,
+.beat-content .beat-list,
+.beat-content .cta-group,
+.beat-content .micro-copy {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s var(--ease-luxury), transform 0.8s var(--ease-luxury);
+  will-change: transform, opacity;
+}
+
+/* Text elements styles */
+.beat-content h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.beat-content .beat-subtitle {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h2);
+  color: var(--color-gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: calc(-1 * var(--space-xs));
+}
+
+.beat-content p {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  color: var(--color-white-70);
+  line-height: 1.6;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.hero-beat.align-left p {
+  margin: 0;
+}
+
+.hero-beat.align-right p {
+  margin: 0 0 0 auto;
+}
+
+/* Staggered lists (used for Beat 3 - Health Sensors) */
+.beat-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: 0;
+  margin: 0;
+  text-align: inherit;
+}
+
+.beat-list-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  color: var(--color-white-70);
+}
+
+.hero-beat.align-right .beat-list-item {
+  justify-content: flex-end;
+  flex-direction: row;
+}
+
+.beat-list-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-gold);
+  box-shadow: 0 0 10px var(--color-gold);
+}
+
+/* Call to Action components (Beat 5) */
+.cta-group {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+  justify-content: center;
+}
+
+.hero-beat.align-left .cta-group {
+  justify-content: flex-start;
+}
+
+.hero-beat.align-right .cta-group {
+  justify-content: flex-end;
+}
+
+/* Premium Buttons */
+.btn-primary {
+  background: var(--color-white-95);
+  color: var(--color-black);
+  font-family: var(--font-heading);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 1rem 2.2rem;
+  border-radius: 4px;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s var(--ease-luxury), background 0.3s var(--ease-luxury), box-shadow 0.3s var(--ease-luxury);
+}
+
+.btn-primary:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-white-95);
+  border: 1px solid var(--color-white-30);
+  font-family: var(--font-heading);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 1rem 2.2rem;
+  border-radius: 4px;
+  transition: transform 0.3s var(--ease-luxury), border-color 0.3s var(--ease-luxury), background 0.3s var(--ease-luxury);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-white-95);
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+.micro-copy {
+  font-family: var(--font-body);
+  font-size: var(--fs-caption);
+  color: var(--color-white-30);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: var(--space-xs);
+}
+
+/* ── Active state: staggered fade-in for each child ── */
+.hero-beat.active .beat-content h1 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.05s;
+}
+
+.hero-beat.active .beat-content h2 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.1s;
+}
+
+.hero-beat.active .beat-content .beat-subtitle {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.2s;
+}
+
+.hero-beat.active .beat-content p {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.3s;
+}
+
+.hero-beat.active .beat-content .beat-list {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.3s;
+}
+
+.hero-beat.active .beat-content .cta-group {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.4s;
+}
+
+.hero-beat.active .beat-content .micro-copy {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.5s;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero-beat {
+    padding: 0 6%;
+    align-items: center;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  
+  .beat-content {
+    align-items: center;
+  }
+  
+  .hero-beat.align-right .beat-list-item {
+    justify-content: center;
+  }
+  
+  .cta-group {
+    flex-direction: column;
+    width: 100%;
+    max-width: 320px;
+    gap: var(--space-sm);
+  }
+  
+  .btn-primary, .btn-secondary {
+    width: 100%;
+    text-align: center;
+    padding: 0.9rem 1.8rem;
+  }
+}
+
+/* Accessibility: honour reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .beat-content h1,
+  .beat-content h2,
+  .beat-content .beat-subtitle,
+  .beat-content p,
+  .beat-content .beat-list,
+  .beat-content .cta-group,
+  .beat-content .micro-copy {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

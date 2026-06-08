@@ -1,0 +1,15 @@
+/* App-level layout */
+.app {
+  min-height: 100vh;
+  background-color: var(--color-black);
+  /* No flex — flex-direction: column fights with 400vh sticky-scroll heights */
+}
+
+.scaffold-check {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  gap: var(--space-md);
+}

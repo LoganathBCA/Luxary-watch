@@ -1,0 +1,285 @@
+/* ==========================================================================
+   Aether Chrono — Collections Section Styles
+   ========================================================================== */
+
+.collections-section {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xxl) var(--space-lg);
+  background-color: var(--color-black);
+  contain: layout style paint;
+}
+
+.collections-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.collections-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(26, 29, 32, 0.85) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.collections-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.collections-header {
+  margin-bottom: var(--space-xl);
+  text-align: center;
+  will-change: transform, opacity;
+}
+
+.collections-title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h1);
+  background: linear-gradient(135deg, #ffffff 0%, var(--color-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--space-xs);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.collections-subtitle {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  color: var(--color-gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  width: 100%;
+  perspective: 1200px;
+}
+
+/* Glassmorphism card styling — starts hidden for entrance animation */
+.collection-card {
+  background: rgba(26, 29, 32, 0.4);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(201, 168, 124, 0.15);
+  border-radius: 8px;
+  padding: var(--space-lg) var(--space-md);
+  text-align: center;
+  /* hover transitions (opacity & translateY handled by animation) */
+  transition: transform 0.6s var(--ease-luxury),
+              box-shadow 0.6s var(--ease-luxury),
+              border-color 0.6s var(--ease-luxury),
+              background 0.6s var(--ease-luxury);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  will-change: transform, opacity;
+  /* Initial hidden state — entrance animation reveals each card */
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+/* Decorative background subtle glow inside the card */
+.collection-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle,
+    rgba(201, 168, 124, 0.04) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  transform: scale(0.5);
+  transition: transform 0.8s var(--ease-luxury), opacity 0.8s var(--ease-luxury);
+  opacity: 0.5;
+}
+
+/* Hover effects */
+.collection-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  border-color: rgba(201, 168, 124, 0.4);
+  background: rgba(26, 29, 32, 0.55);
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.6),
+    0 0 35px rgba(201, 168, 124, 0.2);
+}
+
+.collection-card:hover::before {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Custom premium watch visual container */
+.card-visual-wrapper {
+  width: 180px;
+  height: 180px;
+  margin-bottom: var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform 0.6s var(--ease-luxury);
+}
+
+.collection-card:hover .card-visual-wrapper {
+  transform: scale(1.08) rotate(3deg);
+}
+
+/* Vector elements representing watches */
+.watch-vector {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.card-badge {
+  font-family: var(--font-heading);
+  font-size: var(--fs-caption);
+  color: var(--color-gold);
+  border: 1px solid rgba(201, 168, 124, 0.3);
+  padding: 4px 12px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: var(--space-md);
+  font-weight: 600;
+  background: rgba(201, 168, 124, 0.05);
+}
+
+.card-title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h2);
+  color: #ffffff;
+  margin-bottom: var(--space-xs);
+  letter-spacing: -0.01em;
+}
+
+.card-subtitle {
+  font-family: var(--font-body);
+  font-size: var(--fs-caption);
+  color: var(--color-titanium);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: var(--space-md);
+  font-weight: 500;
+}
+
+.card-description {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  color: var(--color-white-60);
+  line-height: 1.65;
+  margin-bottom: var(--space-lg);
+  max-width: 280px;
+}
+
+/* Luxury button for each collection */
+.card-cta {
+  margin-top: auto;
+  font-family: var(--font-heading);
+  font-size: var(--fs-caption);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  transition: background 0.3s var(--ease-luxury), color 0.3s var(--ease-luxury), border-color 0.3s var(--ease-luxury), box-shadow 0.3s var(--ease-luxury);
+  width: 100%;
+  background: transparent;
+  position: relative;
+  z-index: 10;
+}
+
+.collection-card:hover .card-cta {
+  background: #ffffff;
+  color: var(--color-black);
+  border-color: #ffffff;
+  box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+}
+
+/* ── Phase 4B: Staggered Card Entrance Animation ─────────────────────── */
+
+/* Entrance keyframe */
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* When IntersectionObserver adds .card-visible, play entrance */
+.collection-card.card-visible {
+  animation: cardEntrance 0.75s var(--ease-luxury) var(--card-delay, 0ms) both;
+}
+
+/* After entrance, keep final state and allow hover transforms */
+.collection-card.card-visible:hover {
+  transform: translateY(-12px) scale(1.02);
+  opacity: 1;
+}
+
+/* Accessibility: honour reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .collection-card {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+  }
+}
+
+/* Responsiveness */
+@media (max-width: 968px) {
+  .collections-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+    max-width: 450px;
+    margin: 0 auto;
+  }
+
+  .collections-section {
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .collection-card {
+    padding: var(--space-md) var(--space-sm);
+  }
+}

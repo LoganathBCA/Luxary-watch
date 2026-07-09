@@ -4,7 +4,7 @@
 
 .hero-canvas-wrapper {
   position: relative;
-  height: 650vh; /* Increased from 400vh — each beat now has ~130vh of scroll breathing room */
+  height: 400vh; /* Increased from 400vh — each beat now has ~130vh of scroll breathing room */
   background-color: var(--color-black);
   contain: layout style paint;
 }
